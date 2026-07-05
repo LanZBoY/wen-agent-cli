@@ -1,0 +1,6 @@
+{
+  // launch.json 已直接指定 .venv/bin/python，不需要再自動 activate venv；
+  // 自動 activate 會把 source 指令打進整合終端機，污染全螢幕 TUI 的輸入列。
+  "python.terminal.activateEnvironment": false,
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+}
