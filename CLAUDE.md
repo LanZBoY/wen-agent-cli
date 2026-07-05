@@ -9,9 +9,13 @@ A single-user interactive chatbot with a full-screen terminal UI (prompt_toolkit
 ## Commands
 
 ```bash
-uv sync                 # install deps into .venv
-uv run python main.py   # run the chatbot TUI
+uv sync                          # install deps into .venv
+uv run python main.py            # run the chatbot TUI
+uv run python main.py --debug    # + DEBUG logging to debug.log
+uv run python main.py --debug foo.log   # custom log path
 ```
+
+`--debug` calls `config.enable_debug()`, which raises the root level to DEBUG and adds a `FileHandler` (pinning `httpcore` to WARNING to avoid TCP-level spam). Since the full-screen TUI suppresses stderr, the log file is the only place to observe behavior while running — `tail -f debug.log` in another pane.
 
 There is no test suite, linter, or build step configured.
 
